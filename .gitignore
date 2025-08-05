@@ -1,0 +1,24 @@
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+x64/
+x86/
+bld/
+bin/
+obj/
+
+# ASP.NET Core
+wwwroot/
+appsettings.Development.json
+secrets.json
+
+# Environment
+.env

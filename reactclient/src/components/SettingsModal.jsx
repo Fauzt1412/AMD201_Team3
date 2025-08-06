@@ -1,14 +1,12 @@
 import { useState } from 'react'
 import { X, User, Lock, Mail, Moon, Sun, Save, Eye, EyeOff } from 'lucide-react'
 import { useAuth } from '../contexts/AuthContext'
-
 const SettingsModal = ({ isOpen, onClose, darkMode, setDarkMode }) => {
   const { currentUser } = useAuth()
   const [activeTab, setActiveTab] = useState('account')
   const [showCurrentPassword, setShowCurrentPassword] = useState(false)
   const [showNewPassword, setShowNewPassword] = useState(false)
   const [showConfirmPassword, setShowConfirmPassword] = useState(false)
-  
   // Form states
   const [formData, setFormData] = useState({
     username: currentUser?.username || '',
@@ -20,15 +18,12 @@ const SettingsModal = ({ isOpen, onClose, darkMode, setDarkMode }) => {
   const [errors, setErrors] = useState({})
   const [isLoading, setIsLoading] = useState(false)
   const [successMessage, setSuccessMessage] = useState('')
-
   if (!isOpen) return null
-
   const handleOverlayClick = (e) => {
     if (e.target === e.currentTarget) {
       onClose()
     }
   }
-
   const handleInputChange = (field, value) => {
     setFormData(prev => ({ ...prev, [field]: value }))
     // Clear error when user starts typing
@@ -36,10 +31,8 @@ const SettingsModal = ({ isOpen, onClose, darkMode, setDarkMode }) => {
       setErrors(prev => ({ ...prev, [field]: '' }))
     }
   }
-
   const validateForm = () => {
     const newErrors = {}
-
     if (activeTab === 'account') {
       if (!formData.username.trim()) {
         newErrors.username = 'Username is required'
@@ -51,7 +44,6 @@ const SettingsModal = ({ isOpen, onClose, darkMode, setDarkMode }) => {
         newErrors.email = 'Please enter a valid email address'
       }
     }
-
     if (activeTab === 'security') {
       if (formData.newPassword) {
         if (!formData.currentPassword) {
@@ -65,7 +57,6 @@ const SettingsModal = ({ isOpen, onClose, darkMode, setDarkMode }) => {
         }
       }
     }
-
     setErrors(newErrors)
     return Object.keys(newErrors).length === 0
   }

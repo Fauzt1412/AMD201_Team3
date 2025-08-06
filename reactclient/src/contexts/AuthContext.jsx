@@ -26,7 +26,6 @@ export const AuthProvider = ({ children }) => {
     }
     setIsLoading(false)
   }, [])
-
   // Save token and user to localStorage when they change
   useEffect(() => {
     if (token && currentUser) {
@@ -37,35 +36,47 @@ export const AuthProvider = ({ children }) => {
       localStorage.removeItem('currentUser')
     }
   }, [token, currentUser])
+    const signup = async (username, password, email) => {
+        try {
+            const response = await fetch('https://localhost:8888/gateway/register', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    username,
+                    password,
+                    email
+                }),
+            })
+            
+            if (!response.ok) {
+                let errorMessage;
+                try {
+                    const errorData = await response.json();
+                    errorMessage = errorData.message || 'Registration failed';
+                } catch {
+                    errorMessage = await response.text() || 'Registration failed';
+                }
+                throw new Error(errorMessage);
+            }
 
-  const signup = async (username, password, email) => {
-    try {
-      const response = await fetch('https://localhost:8888/gateway/register', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          username,
-          password,
-          email
-        }),
-      })
-
-      if (!response.ok) {
-        const errorData = await response.json()
-        throw new Error(errorData.message || 'Registration failed')
-      }
-
-      const data = await response.json()
-      
-      // After successful registration, automatically log in
-      return await login(username, password)
-    } catch (error) {
-      throw new Error(error.message || 'Registration failed')
+            // Handle both JSON and text responses
+            let data;
+            try {
+                data = await response.json();
+            } catch {
+                // If JSON parsing fails, it's probably a text response
+                const textData = await response.text();
+                data = { message: textData };
+            }
+            
+            // After successful registration, automatically log in
+            return await login(username, password);
+        } catch (error) {
+            throw new Error(error.message || 'Registration failed');
+        }
     }
-  }
-
   const login = async (username, password) => {
     try {
       console.log('Attempting login:', { username }) // Debug log

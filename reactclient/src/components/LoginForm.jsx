@@ -8,7 +8,7 @@ const LoginForm = ({ onSwitchToSignup, onClose }) => {
   const [showPassword, setShowPassword] = useState(false)
   const [error, setError] = useState('')
   const [isLoading, setIsLoading] = useState(false)
-  const { login } = useAuth()
+    const { login } = useAuth()
 
   const handleSubmit = async (e) => {
     e.preventDefault()

@@ -3,11 +3,11 @@
     "Name": "New Profile",
     "Projects": [
       {
-        "Path": "ShortentURLService\\ShortenURLService.csproj",
+        "Path": "ReactClient\\reactclient.esproj",
         "Action": "Start"
       },
       {
-        "Path": "ReactClient\\reactclient.esproj",
+        "Path": "ShortentURLService\\ShortenURLService.csproj",
         "Action": "Start"
       },
       {

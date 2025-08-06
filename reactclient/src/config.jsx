@@ -1,4 +1,4 @@
-// Configuration for the application
+﻿// Configuration for the application
 export const config = {
     // Set to true to use backend API, false to use localStorage
     USE_BACKEND_API: true,
@@ -8,7 +8,16 @@ export const config = {
     // Other configuration options
     APP_NAME: 'LinkShort',
     // Short URL domain for redirects (matches your Ocelot route)
-    DEFAULT_SHORT_DOMAIN: 'https://localhost:8888/gateway/urls/redirect'
+    DEFAULT_SHORT_DOMAIN: 'https://localhost:8888/gateway/urls/redirect',
+
+    // 🔥 THÊM MISSING PROPERTIES
+    limits: {
+        minCustomCodeLength: 3,
+        maxCustomCodeLength: 20
+    },
+    features: {
+        autoCopy: false
+    }
 }
 
 export default config
